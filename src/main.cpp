@@ -93,7 +93,7 @@ Page currentPage = PAGE_LOGO;
 
 volatile float currentPressure = 0;
 volatile float desiredPressure = 0;
-volatile int p = 0;
+volatile int p = 5;
 volatile uint32_t valueToSend = 0;
 volatile int motorflag = 0;
 volatile bool fullspeed = false;
@@ -1060,8 +1060,8 @@ void setup() {
             PRESSURE_ADDR
         );
 
-    if (p < 0 || p > 250)
-        p = 0;
+    if (p < 5 || p > 250)
+        p = 5;
 
     // Logo
     tft.drawRGBBitmap(
@@ -1277,7 +1277,7 @@ void loop() {
                 );
 
                 tft.print(
-                    "5/9/2026"
+                    "25/9/2026"
                 );
 
                 tft.setCursor(
@@ -1431,8 +1431,8 @@ void loop() {
 
                     p -= 5;
 
-                    if (p < 0)
-                        p = 0;
+                    if (p < 5)
+                        p = 5;
 
                     updateValueDisplay();
 
@@ -1652,10 +1652,11 @@ void loop() {
 
                 // STOP
                 if (
-                    x > 200 &&
-                    x < 300 &&
-                    y > 190 &&
-                    y < 225
+                  
+                     x > 180 &&
+    x < 320 &&
+    y > 175 &&
+    y < 240
                 ) {
 
                     EEPROM.write(
